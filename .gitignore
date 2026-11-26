@@ -1,6 +1,7 @@
 # OS & Dependencies
 .DS_Store
 node_modules/
+dist/
 
 # Debug / Test Screenshots & Temp Artifacts
 screenshots/

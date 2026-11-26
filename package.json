@@ -2,17 +2,16 @@
   "name": "lanchenba-mayanglambam",
   "version": "1.0.0",
   "description": "Portfolio - Lanchenba Mayanglambam",
-  "main": "server.js",
+  "main": "local-server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "node local-server.js",
+    "local": "node local-server.js"
   },
   "keywords": [
-    "framer",
-    "unifiers-of-japan",
-    "hideyoshi"
+    "portfolio",
+    "lanchenba"
   ],
-  "author": "",
+  "author": "Mayanglambam Lanchenba Singh",
   "license": "ISC",
   "dependencies": {
     "ws": "^8.23.0"
