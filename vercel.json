@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "rm -rf dist && mkdir -p dist && cp index.html project-1.html project-2.html searchIndex.json dist/ && cp -r fonts framer_modules images dist/",
+  "buildCommand": "rm -rf dist && mkdir -p dist && cp index.html project-1.html project-2.html searchIndex.json favicon.ico dist/ && cp -r fonts framer_modules images dist/",
   "outputDirectory": "dist",
   "cleanUrls": true,
   "redirects": [
