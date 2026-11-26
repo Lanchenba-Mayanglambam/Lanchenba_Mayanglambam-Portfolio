@@ -1,0 +1,10 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/about",
+      "destination": "/#3",
+      "permanent": false
+    }
+  ]
+}

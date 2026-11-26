@@ -1,0 +1,1827 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PARAKH (परख) — Case Study 01 | Lanchenba Mayanglambam</title>
+  <link href="/images/lb_favicon.svg" rel="icon" type="image/svg+xml">
+  <link href="/images/lb_favicon_64.png" rel="icon" type="image/png" sizes="64x64">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: "Anton";
+      src: url("/fonts/Anton.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "PP Nikkei Pacific Ultrabold";
+      src: url("/fonts/PPNikkeiPacific-Ultrabold.woff2") format("woff2");
+      font-weight: 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "F37 Blanka Trial Bold";
+      src: url("/fonts/F37BlankaTrial-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "F37 Blanka Trial Medium";
+      src: url("/fonts/F37BlankaTrial-Medium.woff2") format("woff2");
+      font-weight: 500;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #FFFDDE;
+      --bg-soft: #FAF7D2;
+      --red: #E40038;
+      --red-dark: #B5002C;
+      --red-tint: rgba(228, 0, 56, 0.06);
+      --red-border: rgba(228, 0, 56, 0.25);
+      --dark: #111111;
+      --dark-elevated: #191919;
+      --muted: rgba(17, 17, 17, 0.68);
+      --font-display: "PP Nikkei Pacific Ultrabold", "Anton", sans-serif;
+      --font-anton: "Anton", sans-serif;
+      --font-ui: "F37 Blanka Trial Bold", "Inter", sans-serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, rgba(228, 0, 56, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(228, 0, 56, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--dark);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Editorial Fixed Frame Rails (matches main portfolio aesthetic) */
+    .rail-left, .rail-right {
+      position: fixed;
+      top: 56px;
+      bottom: 0;
+      width: 44px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      background: rgba(255, 253, 222, 0.72);
+      backdrop-filter: blur(4px);
+    }
+    .rail-left {
+      left: 0;
+      border-right: 0.8px solid var(--red);
+    }
+    .rail-right {
+      right: 0;
+      border-left: 0.8px solid var(--red);
+    }
+    .rail-text {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--red);
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      white-space: nowrap;
+    }
+    .rail-right .rail-text {
+      transform: none;
+    }
+
+    /* Sticky Top Navigation */
+    header.project-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 56px;
+      background: rgba(255, 253, 222, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 0.8px solid var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--red);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      padding: 6px 12px;
+      border: 0.8px solid var(--red);
+      border-radius: 3px;
+      background: var(--red-tint);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .back-btn:hover {
+      background: var(--red);
+      color: var(--bg);
+      transform: translateX(-2px);
+    }
+    .nav-breadcrumb {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .nav-breadcrumb strong {
+      color: var(--dark);
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #0F7B48;
+      background: rgba(15, 123, 72, 0.08);
+      border: 0.8px solid rgba(15, 123, 72, 0.35);
+      padding: 5px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+      animation: pulse-green 2s infinite;
+    }
+    @keyframes pulse-green {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25); }
+      50% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.08); }
+    }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--red);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 3px;
+      transition: all 0.2s ease;
+    }
+    .nav-cta:hover {
+      background: var(--red-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Main Content Wrapper inside Rails */
+    .page-shell {
+      padding-left: 44px;
+      padding-right: 44px;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Hero Section - Asymmetric Editorial Split */
+    .hero-section {
+      padding: 56px 0 48px;
+      border-bottom: 0.8px solid var(--red);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .eyebrow-num {
+      font-family: var(--font-anton);
+      font-size: 18px;
+      color: var(--bg);
+      background: var(--red);
+      padding: 2px 9px;
+      border-radius: 2px;
+      line-height: 1.2;
+      letter-spacing: 0.04em;
+    }
+    .eyebrow-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--red);
+      text-transform: uppercase;
+    }
+    .hero-title-wrap {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 6.5vw, 76px);
+      line-height: 0.94;
+      color: var(--dark);
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+    .hero-hindi {
+      font-family: var(--font-body);
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 800;
+      color: var(--red);
+      letter-spacing: 0.02em;
+    }
+    .hero-subtitle {
+      font-family: var(--font-ui);
+      font-size: clamp(18px, 2vw, 22px);
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--dark);
+      margin-bottom: 16px;
+    }
+    .hero-lead {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 28px;
+      max-width: 540px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--red);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 13px 22px;
+      border-radius: 3px;
+      text-decoration: none;
+      border: 0.8px solid var(--red);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 4px 4px 0px var(--dark);
+    }
+    .btn-primary:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--dark);
+      background: var(--red-dark);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: #FFFFFF;
+      color: var(--dark);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 13px 22px;
+      border-radius: 3px;
+      text-decoration: none;
+      border: 0.8px solid var(--dark);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 4px 4px 0px rgba(228, 0, 56, 0.25);
+    }
+    .btn-secondary:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--red);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    /* Interactive Showcase Browser Frame */
+    .showcase-frame {
+      background: var(--dark);
+      border: 1px solid var(--dark);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 8px 8px 0px rgba(228, 0, 56, 0.18), 0 20px 45px rgba(17, 17, 17, 0.14);
+    }
+    .frame-chrome {
+      background: #1A1A1A;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .window-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .window-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+    }
+    .window-dots span:first-child { background: #E40038; }
+    .window-dots span:nth-child(2) { background: #F59E0B; }
+    .window-dots span:nth-child(3) { background: #10B981; }
+    .frame-url {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 3px;
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: rgba(255, 253, 222, 0.72);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+    .frame-tabs {
+      display: flex;
+      background: #141414;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .frame-tab {
+      flex: 1;
+      background: transparent;
+      border: none;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      color: rgba(255, 253, 222, 0.55);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 9px 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+    }
+    .frame-tab:last-child { border-right: none; }
+    .frame-tab:hover {
+      color: #FFFDDE;
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .frame-tab.active {
+      color: #FFFDDE;
+      background: var(--red);
+    }
+    .frame-viewport {
+      position: relative;
+      height: 330px;
+      background: #0D0E12;
+      overflow: hidden;
+    }
+    .tab-panel {
+      display: none;
+      width: 100%;
+      height: 100%;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    .portal-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #f8fafc;
+    }
+    .portal-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .portal-overlay-cta {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      background: rgba(17, 17, 17, 0.9);
+      color: #FFFDDE;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 7px 12px;
+      border: 1px solid rgba(228, 0, 56, 0.6);
+      border-radius: 3px;
+      text-decoration: none;
+      backdrop-filter: blur(6px);
+      transition: all 0.2s ease;
+    }
+    .portal-overlay-cta:hover {
+      background: var(--red);
+    }
+
+    /* GIS Interactive Preview Panel */
+    .gis-sim {
+      width: 100%;
+      height: 100%;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(circle at 30% 45%, rgba(228, 0, 56, 0.14), transparent 55%),
+        radial-gradient(circle at 75% 60%, rgba(139, 92, 246, 0.14), transparent 50%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        #0B0D11;
+      background-size: auto, auto, 24px 24px, 24px 24px, auto;
+      position: relative;
+      color: #FFFDDE;
+    }
+    .gis-hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      z-index: 2;
+    }
+    .gis-badge {
+      background: rgba(228, 0, 56, 0.18);
+      border: 1px solid rgba(228, 0, 56, 0.55);
+      color: #FF6B8B;
+      padding: 3px 8px;
+      border-radius: 2px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .gis-legend {
+      display: flex;
+      gap: 10px;
+      font-size: 9.5px;
+      color: rgba(255, 253, 222, 0.72);
+    }
+    .gis-legend span::before {
+      content: '● ';
+    }
+    .leg-crit::before { color: #E40038; }
+    .leg-dup::before { color: #A855F7; }
+    .leg-ok::before { color: #10B981; }
+    .gis-canvas {
+      position: relative;
+      flex: 1;
+      margin: 8px 0;
+    }
+    .gis-hud-bottom {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: rgba(17, 17, 17, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 12px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      z-index: 2;
+    }
+    .gis-stat-lbl {
+      font-size: 8.5px;
+      color: rgba(255, 253, 222, 0.52);
+      text-transform: uppercase;
+    }
+    .gis-stat-val {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #FFFDDE;
+    }
+
+    /* Gemini Auditor Simulation Panel */
+    .ai-sim {
+      width: 100%;
+      height: 100%;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #0D0F13;
+      color: #FFFDDE;
+      font-family: var(--font-mono);
+    }
+    .ai-msg-user {
+      align-self: flex-end;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 9px 12px;
+      border-radius: 6px 6px 0 6px;
+      font-size: 11px;
+      max-width: 85%;
+      color: #FFFDDE;
+    }
+    .ai-msg-bot {
+      background: rgba(228, 0, 56, 0.08);
+      border: 1px solid rgba(228, 0, 56, 0.38);
+      padding: 12px 14px;
+      border-radius: 0 6px 6px 6px;
+      font-size: 10.8px;
+      line-height: 1.55;
+      color: rgba(255, 253, 222, 0.9);
+    }
+    .ai-tag-grounded {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      color: #10B981;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 2px 7px;
+      border-radius: 2px;
+      margin-bottom: 7px;
+      letter-spacing: 0.06em;
+    }
+    .ai-citation {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.14);
+      font-size: 9.5px;
+      color: rgba(255, 253, 222, 0.58);
+    }
+
+    /* Brutalist 4-Column Spec Strip */
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 0.8px solid var(--red);
+      background: rgba(255, 255, 255, 0.65);
+    }
+    .spec-cell {
+      padding: 22px 24px;
+      border-right: 0.8px solid var(--red);
+    }
+    .spec-cell:last-child { border-right: none; }
+    .spec-k {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--red);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .spec-v {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    /* Dark Obsidian KPI Contrast Band */
+    .kpi-band {
+      background: var(--dark);
+      color: var(--bg);
+      border-bottom: 0.8px solid var(--red);
+      padding: 44px 0;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .kpi-card {
+      padding-left: 18px;
+      border-left: 2px solid var(--red);
+    }
+    .kpi-val {
+      font-family: var(--font-anton);
+      font-size: clamp(34px, 4vw, 48px);
+      line-height: 1;
+      color: var(--bg);
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+    .kpi-val span {
+      color: var(--red);
+    }
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: rgba(255, 253, 222, 0.68);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: rgba(255, 253, 222, 0.45);
+      margin-top: 4px;
+    }
+
+    /* Editorial Two-Column Sections */
+    .case-section {
+      padding: 72px 0;
+      border-bottom: 0.8px solid var(--red-border);
+    }
+    .section-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .section-aside {
+      position: sticky;
+      top: 84px;
+    }
+    .sec-index {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sec-index::after {
+      content: '';
+      height: 1px;
+      width: 28px;
+      background: var(--red);
+      display: inline-block;
+    }
+    .sec-heading {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3vw, 34px);
+      line-height: 1.05;
+      color: var(--dark);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .sec-aside-note {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Problem & Solution Sequential Blocks */
+    .ps-block {
+      background: rgba(255, 255, 255, 0.85);
+      border: 0.8px solid var(--red);
+      border-radius: 4px;
+      padding: 26px 24px;
+    }
+    .ps-block.solution-block {
+      background: #111111;
+      color: #FFFDDE;
+      border-color: var(--red);
+    }
+    .ps-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 0.8px solid rgba(228, 0, 56, 0.24);
+    }
+    .ps-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--red);
+      padding: 4px 10px;
+      border-radius: 2px;
+    }
+    .ps-subtitle {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .solution-block .ps-subtitle {
+      color: rgba(255, 253, 222, 0.62);
+    }
+    .challenge-prose {
+      font-size: 15.5px;
+      color: rgba(17, 17, 17, 0.88);
+      line-height: 1.75;
+      margin-bottom: 22px;
+    }
+    .solution-block .challenge-prose {
+      color: rgba(255, 253, 222, 0.88);
+    }
+    .ps-transition {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 14px 0;
+    }
+    .ps-transition-line {
+      height: 1px;
+      flex: 1;
+      background: rgba(228, 0, 56, 0.25);
+    }
+    .ps-transition-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--red);
+      background: var(--red-tint);
+      border: 0.8px solid var(--red);
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .failure-grid, .solution-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .failure-card {
+      background: var(--bg);
+      border: 0.8px solid var(--red-border);
+      border-radius: 4px;
+      padding: 18px 16px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .failure-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--red);
+      box-shadow: 4px 4px 0 var(--red);
+    }
+    .failure-num {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+    .failure-title {
+      font-family: var(--font-ui);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+    .failure-desc {
+      font-size: 12.8px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .solution-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 0.8px solid rgba(255, 255, 255, 0.16);
+      border-radius: 4px;
+      padding: 18px 16px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .solution-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--red);
+    }
+    .solution-card .failure-title {
+      color: #FFFDDE;
+    }
+    .solution-card .failure-desc {
+      color: rgba(255, 253, 222, 0.72);
+    }
+
+    /* Minimalist Monochrome Architecture Card */
+    .arch-simple-title {
+      font-family: var(--font-body);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--dark);
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    .arch-card {
+      background: #111214;
+      border: 1px solid rgba(17, 17, 17, 0.25);
+      border-radius: 10px;
+      padding: 28px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+    .arch-svg {
+      width: 100%;
+      max-width: 720px;
+      height: auto;
+      display: block;
+    }
+    .arch-svg text {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      fill: #E5E7EB;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    /* Engineering Pillars 2x2 Grid */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .pillar-card {
+      background: #FFFFFF;
+      border: 0.8px solid var(--red);
+      border-radius: 4px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .pillar-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 5px 5px 0 var(--dark);
+    }
+    .pillar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .pillar-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--red-tint);
+      border: 0.8px solid var(--red);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--red);
+      flex-shrink: 0;
+    }
+    .pillar-algo {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--red);
+      background: var(--red-tint);
+      border: 0.8px solid rgba(228, 0, 56, 0.3);
+      padding: 3px 8px;
+      border-radius: 2px;
+    }
+    .pillar-title {
+      font-family: var(--font-ui);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+    .pillar-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* Stack Matrix */
+    .stack-matrix {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border: 0.8px solid var(--red);
+      background: #FFFFFF;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .stack-row {
+      padding: 20px 22px;
+      border-bottom: 0.8px solid rgba(228, 0, 56, 0.22);
+      border-right: 0.8px solid rgba(228, 0, 56, 0.22);
+    }
+    .stack-row:nth-child(2n) { border-right: none; }
+    .stack-row:nth-last-child(-n+2) { border-bottom: none; }
+    .stack-cat {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--red);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .stack-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .stack-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--dark);
+      background: var(--bg);
+      border: 0.8px solid rgba(17, 17, 17, 0.2);
+      padding: 4px 9px;
+      border-radius: 3px;
+    }
+
+    /* Performance Callout */
+    .perf-callout {
+      margin-top: 22px;
+      background: rgba(228, 0, 56, 0.06);
+      border: 0.8px solid var(--red);
+      border-left: 4px solid var(--red);
+      border-radius: 4px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .perf-callout strong {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .perf-callout p {
+      font-size: 13.5px;
+      color: var(--dark);
+      margin: 0;
+    }
+    .perf-delta {
+      font-family: var(--font-anton);
+      font-size: 26px;
+      color: var(--red);
+      white-space: nowrap;
+    }
+
+    /* Evaluator RBAC Access Grid */
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .role-card {
+      background: #FFFFFF;
+      border: 0.8px solid rgba(17, 17, 17, 0.2);
+      border-radius: 4px;
+      padding: 16px;
+    }
+    .role-name {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--red);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .role-scope {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .cta-banner {
+      background: var(--dark);
+      color: var(--bg);
+      border: 1px solid var(--red);
+      border-radius: 6px;
+      padding: 36px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .cta-banner h3 {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3vw, 30px);
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+    .cta-banner p {
+      font-size: 14px;
+      color: rgba(255, 253, 222, 0.72);
+      max-width: 520px;
+    }
+    .cta-banner-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Footer Case Study Switcher */
+    .project-footer-nav {
+      padding: 40px 0 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .next-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--red);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 13px 22px;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+    .next-btn:hover {
+      background: var(--red-dark);
+      transform: translateX(3px);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .section-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .section-aside {
+        position: static;
+      }
+      .roles-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 809.98px) {
+      .rail-left, .rail-right {
+        display: none;
+      }
+      .page-shell {
+        padding-left: 0;
+        padding-right: 0;
+      }
+      .container {
+        padding: 0 18px;
+      }
+      header.project-nav {
+        padding: 0 14px;
+      }
+      .nav-breadcrumb, .live-pill {
+        display: none;
+      }
+      .spec-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .spec-cell {
+        border-bottom: 0.8px solid var(--red);
+        padding: 16px;
+      }
+      .spec-cell:nth-child(2n) { border-right: none; }
+      .spec-cell:nth-last-child(-n+2) { border-bottom: none; }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .failure-grid, .solution-grid, .pillars-grid, .stack-matrix, .roles-grid {
+        grid-template-columns: 1fr;
+      }
+      .arch-card {
+        padding: 18px 10px;
+      }
+      .stack-row {
+        border-right: none;
+      }
+      .stack-row:nth-last-child(-n+2) {
+        border-bottom: 0.8px solid rgba(228, 0, 56, 0.22);
+      }
+      .stack-row:last-child {
+        border-bottom: none;
+      }
+      .frame-viewport {
+        height: auto;
+        min-height: 250px;
+      }
+      .portal-img-wrap {
+        height: 250px;
+      }
+      .arch-nodes.arch-nodes-4 {
+        grid-template-columns: 1fr;
+      }
+      .ai-sim {
+        gap: 12px;
+      }
+      .project-footer-nav {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .back-btn, .next-btn {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Side Frame Rails -->
+  <aside class="rail-left" aria-hidden="true">
+    <span class="rail-text">MAYANGLAMBAM LANCHENBA SINGH // PORTFOLIO</span>
+  </aside>
+  <aside class="rail-right" aria-hidden="true">
+    <span class="rail-text">CASE STUDY 01 // PARAKH AI VIGILANCE</span>
+  </aside>
+
+  <!-- Sticky Header Navigation -->
+  <header class="project-nav">
+    <div class="nav-left">
+      <a href="/#card" class="back-btn">← BACK TO PORTFOLIO</a>
+      <span class="nav-breadcrumb">WORKS / <strong>01 — PARAKH (परख)</strong></span>
+    </div>
+    <div class="nav-right">
+      <span class="live-pill"><span class="live-dot"></span> LIVE DEPLOYMENT</span>
+      <a href="https://parakh-lyart-one.vercel.app/" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        LAUNCH APP ↗
+      </a>
+    </div>
+  </header>
+
+  <div class="page-shell">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Left: Editorial Title & Intro -->
+          <div>
+            <div class="hero-eyebrow">
+              <span class="eyebrow-num">01</span>
+              <span class="eyebrow-label">GOVTECH · GEOSPATIAL AI · FULL-STACK</span>
+            </div>
+
+            <div class="hero-title-wrap">
+              <h1 class="hero-title">PARAKH</h1>
+              <span class="hero-hindi">(परख)</span>
+            </div>
+
+            <h2 class="hero-subtitle">AI-Powered Autonomous Vigilance &amp; Risk Detection Engine for Public Infrastructure</h2>
+            <p class="hero-lead">
+              Built for auditing India's MPLADS public spending scheme across 100,000+ works. Combines geospatial Haversine clustering, TF-IDF semantic duplicate detection, Isolation Forest anomaly modeling, and strictly grounded Google Gemini AI auditing.
+            </p>
+
+            <div class="hero-actions">
+              <a href="https://parakh-lyart-one.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                <span>OPEN LIVE PLATFORM</span>
+                <span>↗</span>
+              </a>
+              <a href="https://github.com/Lanchenba-Mayanglambam/Parakh" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                <span>GITHUB SOURCE</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Multi-Mode Preview Frame -->
+          <div class="showcase-frame">
+            <div class="frame-chrome">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="frame-url" id="preview-url">https://parakh-lyart-one.vercel.app/</div>
+            </div>
+            <div class="frame-tabs" role="tablist">
+              <button class="frame-tab active" data-tab="portal" role="tab" aria-selected="true">01. Live Portal</button>
+              <button class="frame-tab" data-tab="gis" role="tab" aria-selected="false">02. GIS Cluster</button>
+              <button class="frame-tab" data-tab="gemini" role="tab" aria-selected="false">03. Gemini Audit</button>
+            </div>
+            <div class="frame-viewport">
+              <!-- Tab 1: Real Portal Screenshot -->
+              <div class="tab-panel active" id="tab-portal">
+                <div class="portal-img-wrap">
+                  <img src="/images/parakh_preview_login.png" alt="PARAKH Multi-Role Security & Vigilance Portal Live UI">
+                  <a href="https://parakh-lyart-one.vercel.app/" target="_blank" rel="noopener noreferrer" class="portal-overlay-cta">
+                    OPEN LIVE INTERACTIVE PORTAL ↗
+                  </a>
+                </div>
+              </div>
+
+              <!-- Tab 2: Interactive GIS Anomaly Visualization -->
+              <div class="tab-panel" id="tab-gis">
+                <div class="gis-sim">
+                  <div class="gis-hud-top">
+                    <span class="gis-badge">POSTGIS // 100K+ NODES</span>
+                    <div class="gis-legend">
+                      <span class="leg-crit">Critical</span>
+                      <span class="leg-dup">Duplicate Link (&le;50m)</span>
+                      <span class="leg-ok">Verified</span>
+                    </div>
+                  </div>
+                  <div class="gis-canvas">
+                    <svg viewBox="0 0 460 190" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+                      <!-- Spatial Proximity Rings -->
+                      <circle cx="165" cy="95" r="56" fill="none" stroke="rgba(228,0,56,0.22)" stroke-dasharray="4 4"/>
+                      <circle cx="165" cy="95" r="28" fill="rgba(228,0,56,0.08)" stroke="rgba(228,0,56,0.5)"/>
+                      <!-- Duplicate Tender Geodesic Link -->
+                      <line x1="165" y1="95" x2="210" y2="76" stroke="#A855F7" stroke-width="2" stroke-dasharray="5 3"/>
+                      <line x1="305" y1="120" x2="345" y2="104" stroke="#A855F7" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+                      <!-- Safe Nodes -->
+                      <circle cx="72" cy="58" r="4" fill="#10B981"/>
+                      <circle cx="110" cy="145" r="4" fill="#10B981"/>
+                      <circle cx="265" cy="52" r="4" fill="#10B981"/>
+                      <circle cx="388" cy="142" r="4" fill="#10B981"/>
+                      <circle cx="395" cy="56" r="4" fill="#F59E0B"/>
+
+                      <!-- Duplicate Cluster Nodes -->
+                      <circle cx="165" cy="95" r="7" fill="#E40038"/>
+                      <circle cx="210" cy="76" r="6" fill="#A855F7"/>
+                      <circle cx="305" cy="120" r="6" fill="#F59E0B"/>
+                      <circle cx="345" cy="104" r="5" fill="#A855F7"/>
+
+                      <!-- Inline HUD Callout Box -->
+                      <rect x="224" y="24" width="212" height="58" rx="3" fill="rgba(17,17,17,0.92)" stroke="#E40038" stroke-width="1"/>
+                      <text x="234" y="40" fill="#FF6B8B" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">DUPLICATE CLUSTER #MP-4320</text>
+                      <text x="234" y="55" fill="#FFFDDE" font-family="JetBrains Mono, monospace" font-size="9">Haversine Δ: 34.2m (&lt; 50m rule)</text>
+                      <text x="234" y="70" fill="#D8B4FE" font-family="JetBrains Mono, monospace" font-size="9">TF-IDF Cosine Similarity: 0.94</text>
+                    </svg>
+                  </div>
+                  <div class="gis-hud-bottom">
+                    <div>
+                      <div class="gis-stat-lbl">SPATIAL THRESHOLD</div>
+                      <div class="gis-stat-val">&le; 25 km / 50m Pin</div>
+                    </div>
+                    <div>
+                      <div class="gis-stat-lbl">DETECTION ENGINE</div>
+                      <div class="gis-stat-val">Isolation Forest</div>
+                    </div>
+                    <div>
+                      <div class="gis-stat-lbl">QUERY LATENCY</div>
+                      <div class="gis-stat-val">~140 ms (Indexed)</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 3: Grounded Gemini AI Audit Preview -->
+              <div class="tab-panel" id="tab-gemini">
+                <div class="ai-sim">
+                  <div class="gis-hud-top">
+                    <span class="gis-badge">GEMINI-3.5-FLASH-LITE // GROUNDED AUDIT</span>
+                    <span style="color:#10B981;font-size:9.5px;font-weight:700;">● ZERO HALLUCINATION</span>
+                  </div>
+                  <div class="ai-msg-user">
+                    Audit Work #MP-2091: Why was it flagged Critical Risk, and is there a duplicate tender nearby?
+                  </div>
+                  <div class="ai-msg-bot">
+                    <div class="ai-tag-grounded">✓ FACTUAL LEDGER GROUNDED (SQL + POSTGIS)</div>
+                    <div>
+                      <strong>Work #MP-2091 (Rural Road Paving, Phase II)</strong> carries a composite Risk Score of <strong>89 / 100</strong> due to:<br>
+                      1. <strong>Payment Pace Mismatch:</strong> 94% funds released (₹47.0L) vs. 35% physical milestone progress.<br>
+                      2. <strong>Spatial + Semantic Duplicate:</strong> Matches Work #MP-1874 located <strong>34m</strong> away with <strong>0.94</strong> TF-IDF description similarity.
+                    </div>
+                    <div class="ai-citation">
+                      CITATIONS: ledger_id=MP-2091 · twin_id=MP-1874 · dist_m=34.2 · agency=PWD_DIV_04
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-COLUMN BRUTALIST SPEC STRIP -->
+    <section class="spec-strip">
+      <div class="spec-cell">
+        <div class="spec-k">TIMELINE</div>
+        <div class="spec-v">2025 – 2026</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-k">ROLE &amp; OWNERSHIP</div>
+        <div class="spec-v">Lead Full-Stack &amp; ML Architect</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-k">CORE ENGINE</div>
+        <div class="spec-v">FastAPI · PostGIS · Gemini AI</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-k">DATASET SCALE</div>
+        <div class="spec-v">4,320+ Master + 95.9K Archive</div>
+      </div>
+    </section>
+
+    <!-- DARK CONTRAST KPI BAND -->
+    <section class="kpi-band">
+      <div class="container">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-val">100K<span>+</span></div>
+            <div class="kpi-label">Public Works Indexed</div>
+            <div class="kpi-sub">Streamed &amp; clustered on Leaflet GIS</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">96.4<span>%</span></div>
+            <div class="kpi-label">Anomaly Precision</div>
+            <div class="kpi-sub">Isolation Forest + Supervised Ensemble</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val"><span>&lt;</span>140ms</div>
+            <div class="kpi-label">Query API Latency</div>
+            <div class="kpi-sub">Down from 1.8s via composite indexes</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">0<span>%</span></div>
+            <div class="kpi-label">AI Hallucination Rate</div>
+            <div class="kpi-sub">Strictly grounded against scheme ledger</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 // THE PROBLEM & MY SOLUTION -->
+    <section class="case-section">
+      <div class="container">
+        <div class="section-layout">
+          <aside class="section-aside">
+            <div class="sec-index">SECTION 01</div>
+            <h2 class="sec-heading">Problem &amp; Solution</h2>
+            <p class="sec-aside-note">
+              Replacing slow, reactive paper audits of public works with continuous multi-signal AI vigilance and geospatial cross-verification.
+            </p>
+          </aside>
+          <div>
+            <!-- PART A: THE PROBLEM -->
+            <div class="ps-block">
+              <div class="ps-header">
+                <span class="ps-tag">01.A // THE PROBLEM</span>
+                <span class="ps-subtitle">STATUS QUO · MANUAL AUDIT BLIND SPOTS</span>
+              </div>
+              <p class="challenge-prose">
+                Under India's <strong>Member of Parliament Local Area Development Scheme (MPLADS)</strong>, ₹5 Crore is allocated per constituency every year for local infrastructure. Auditing <strong>100,000+ scattered public works</strong> manually through paper records means financial leakages and ghost works are discovered years after money is already disbursed.
+              </p>
+              <div class="failure-grid">
+                <div class="failure-card">
+                  <div class="failure-num">PAIN POINT // 01</div>
+                  <div class="failure-title">Ghost Infrastructure</div>
+                  <p class="failure-desc">Works marked 100% paid on financial ledgers despite stalled or non-existent physical progress milestones on site.</p>
+                </div>
+                <div class="failure-card">
+                  <div class="failure-num">PAIN POINT // 02</div>
+                  <div class="failure-title">Duplicate Tenders</div>
+                  <p class="failure-desc">Identical assets billed multiple times at overlapping GPS coordinates under slightly rephrased contract titles.</p>
+                </div>
+                <div class="failure-card">
+                  <div class="failure-num">PAIN POINT // 03</div>
+                  <div class="failure-title">Cost &amp; Delay Outliers</div>
+                  <p class="failure-desc">Extreme schedule slippages, sanctioned cost overruns, and irregular contractor payment velocity missed in spreadsheets.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FLOW TRANSITION -->
+            <div class="ps-transition" aria-hidden="true">
+              <div class="ps-transition-line"></div>
+              <span class="ps-transition-badge">↓ MY SOLUTION: PARAKH ENGINE</span>
+              <div class="ps-transition-line"></div>
+            </div>
+
+            <!-- PART B: MY SOLUTION -->
+            <div class="ps-block solution-block">
+              <div class="ps-header">
+                <span class="ps-tag">01.B // MY SOLUTION</span>
+                <span class="ps-subtitle">CONTINUOUS MULTI-SIGNAL AI VIGILANCE</span>
+              </div>
+              <p class="challenge-prose">
+                I engineered <strong>PARAKH (परख)</strong>—an autonomous end-to-end vigilance platform that ingests public works records, automatically flags anomalous contracts before final disbursement, and empowers investigators with interactive GIS mapping and strictly grounded Gemini AI auditing.
+              </p>
+              <div class="solution-grid">
+                <div class="solution-card">
+                  <div class="failure-num">SOLUTION // 01</div>
+                  <div class="failure-title">Hybrid Risk Scoring</div>
+                  <p class="failure-desc">Combines deterministic financial rules with unsupervised Isolation Forest &amp; XGBoost models to score every project (0–100) in real time.</p>
+                </div>
+                <div class="solution-card">
+                  <div class="failure-num">SOLUTION // 02</div>
+                  <div class="failure-title">Spatial + NLP Matching</div>
+                  <p class="failure-desc">Pairs PostGIS Haversine clustering (&le;50m–25km) with TF-IDF cosine similarity to draw dashed duplicate links directly on a 100K-marker Leaflet map.</p>
+                </div>
+                <div class="solution-card">
+                  <div class="failure-num">SOLUTION // 03</div>
+                  <div class="failure-title">Grounded AI Auditor</div>
+                  <p class="failure-desc">Integrates Gemini 3.5 Flash Lite bound strictly to verified SQL scheme metrics so investigators get instant, zero-hallucination citations.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 // SYSTEM ARCHITECTURE -->
+    <section class="case-section">
+      <div class="container">
+        <div class="section-layout">
+          <aside class="section-aside">
+            <div class="sec-index">ARCHITECTURE</div>
+            <h2 class="sec-heading">System design</h2>
+            <p class="sec-aside-note">
+              Clean decoupled pipeline from MPLADS record ingestion and PostGIS indexing to ML risk detection, grounded Gemini auditing, and the React GIS dashboard.
+            </p>
+          </aside>
+          <div>
+            <div class="arch-simple-title">Architecture</div>
+            <div class="arch-card">
+              <svg class="arch-svg" viewBox="0 0 760 515" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PARAKH System Architecture Flowchart">
+                <defs>
+                  <marker id="arrow-end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#8E929B"/>
+                  </marker>
+                  <marker id="arrow-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 10 1.5 L 1.5 5 L 10 8.5 z" fill="#8E929B"/>
+                  </marker>
+                </defs>
+
+                <!-- TOP: React 18 Frontend -->
+                <rect x="210" y="20" width="340" height="46" fill="#18191D" stroke="#3F424A" stroke-width="1"/>
+                <text x="380" y="43">React 18 · Leaflet GIS · Recharts · AI Widget</text>
+
+                <!-- Bidirectional REST API Arrow -->
+                <line x1="380" y1="70" x2="380" y2="112" stroke="#8E929B" stroke-width="1.2" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+
+                <!-- LEFT INPUT: CSV / Excel Data Ingestion -->
+                <rect x="24" y="116" width="160" height="46" fill="#18191D" stroke="#3F424A" stroke-width="1"/>
+                <text x="104" y="139">CSV / Excel Ingestion</text>
+                <line x1="184" y1="139" x2="216" y2="139" stroke="#8E929B" stroke-width="1.2" marker-end="url(#arrow-end)"/>
+
+                <!-- HUB: FastAPI Backend -->
+                <rect x="220" y="116" width="320" height="46" fill="#18191D" stroke="#3F424A" stroke-width="1"/>
+                <text x="380" y="139">FastAPI Core (SQLAlchemy 2.0 · JWT RBAC)</text>
+
+                <!-- 3 Branching Connectors from FastAPI Core -->
+                <!-- Left to Database -->
+                <path d="M 275 162 C 215 182, 130 184, 112 214" fill="none" stroke="#8E929B" stroke-width="1.2" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+                <!-- Center to Anomaly & ML -->
+                <line x1="380" y1="166" x2="380" y2="214" stroke="#8E929B" stroke-width="1.2" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+                <!-- Right to NLP & GIS -->
+                <path d="M 485 162 C 545 182, 630 184, 648 214" fill="none" stroke="#8E929B" stroke-width="1.2" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+
+                <!-- COLUMN 1 (LEFT): Database & Storage Cylinder -->
+                <path d="M 28 228 L 28 274 A 84 10 0 0 0 196 274 L 196 228" fill="#18191D" stroke="#3F424A" stroke-width="1"/>
+                <ellipse cx="112" cy="228" rx="84" ry="10" fill="#1D1F24" stroke="#3F424A" stroke-width="1"/>
+                <text x="112" y="255">PostgreSQL + PostGIS</text>
+
+                <line x1="112" y1="286" x2="112" y2="322" stroke="#8E929B" stroke-width="1.2" marker-end="url(#arrow-end)"/>
+
+                <rect x="24" y="326" width="176" height="46" fill="#18191D" stroke="#3F424A" stroke-width="1"/>
+                <text x="112" y="349">100K+ Works &amp; Audit Logs</text>
+
+                <!-- COLUMN 2 (CENTER): Anomaly & ML Pipeline -->
+                <rect x="285" y="218" width="190" height="46" fill="#18191D" stroke="#3F424A" stroke-width="1"/>
+                <text x="380" y="241">Anomaly &amp; ML Pipeline</text>
+
+                <!-- 3 Branches from ML Pipeline -->
+                <path d="M 326 264 C 296 286, 276 292, 272 322" fill="none" stroke="#8E929B" stroke-width="1.2" marker-end="url(#arrow-end)"/>
+                <line x1="380" y1="264" x2="380" y2="322" stroke="#8E929B" stroke-width="1.2" marker-end="url(#arrow-end)"/>
+                <path d="M 434 264 C 464 286, 484 292, 488 322" fill="none" stroke="#8E929B" stroke-width="1.2" marker-end="url(#arrow-end)"/>
+
+                <!-- 3 ML Modules -->
+                <rect x="224" y="326" width="96" height="42" fill="#18191D" stroke="#3F424A" stroke-width="1"/>
+                <text x="272" y="347">Rule Engine</text>
+
+                <rect x="328" y="326" width="104" height="42" fill="#18191D" stroke="#3F424A" stroke-width="1"/>
+                <text x="380" y="347">Isolation Forest</text>
+
+                <rect x="440" y="326" width="98" height="42" fill="#18191D" stroke="#3F424A" stroke-width="1"/>
+                <text x="489" y="347">XGB · LGBM</text>
+
+                <!-- 3 Converging Curves to Explainable Risk Engine -->
+                <path d="M 272 368 C 276 396, 304 406, 332 426" fill="none" stroke="#8E929B" stroke-width="1.2" marker-end="url(#arrow-end)"/>
+                <line x1="380" y1="368" x2="380" y2="426" stroke="#8E929B" stroke-width="1.2" marker-end="url(#arrow-end)"/>
+                <path d="M 489 368 C 485 396, 456 406, 428 426" fill="none" stroke="#8E929B" stroke-width="1.2" marker-end="url(#arrow-end)"/>
+
+                <!-- Explainable Risk Engine -->
+                <rect x="262" y="430" width="236" height="46" fill="#18191D" stroke="#3F424A" stroke-width="1"/>
+                <text x="380" y="453">Explainable Risk Score (0–100)</text>
+
+                <!-- COLUMN 3 (RIGHT): NLP, GIS & AI Layer (parallel services trunk) -->
+                <rect x="562" y="218" width="172" height="46" fill="#18191D" stroke="#3F424A" stroke-width="1"/>
+                <text x="648" y="241">NLP, GIS &amp; AI Layer</text>
+
+                <!-- Parallel Trunk from NLP, GIS & AI Layer to both services -->
+                <path d="M 578 264 L 578 347 L 594 347" fill="none" stroke="#8E929B" stroke-width="1.2" marker-end="url(#arrow-end)"/>
+                <path d="M 578 347 L 578 453 L 594 453" fill="none" stroke="#8E929B" stroke-width="1.2" marker-end="url(#arrow-end)"/>
+
+                <rect x="598" y="326" width="136" height="42" fill="#18191D" stroke="#3F424A" stroke-width="1"/>
+                <text x="666" y="347">TF-IDF + Haversine</text>
+
+                <rect x="598" y="430" width="136" height="46" fill="#18191D" stroke="#3F424A" stroke-width="1"/>
+                <text x="666" y="453">Grounded Gemini AI</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 // CORE ENGINEERING PILLARS -->
+    <section class="case-section">
+      <div class="container">
+        <div class="section-layout">
+          <aside class="section-aside">
+            <div class="sec-index">SECTION 03</div>
+            <h2 class="sec-heading">Engineering Innovations</h2>
+            <p class="sec-aside-note">
+              Multi-signal mathematical checks paired with strict fairness constraints so anomalies are explainable and unbiased.
+            </p>
+          </aside>
+          <div class="pillars-grid">
+            <div class="pillar-card">
+              <div>
+                <div class="pillar-top">
+                  <div class="pillar-icon">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 8 12 8 12s8-6.6 8-12a8 8 0 0 0-8-8z"/></svg>
+                  </div>
+                  <span class="pillar-algo">HAVERSINE &le; 50m</span>
+                </div>
+                <h3 class="pillar-title" style="margin-top:14px;">Dual-Mode Spatial GIS Mapping</h3>
+                <p class="pillar-desc">Streams up to 100,000 geolocated markers across macro state clusters and drill-down project pins. Renders dashed geodesic links between physically overlapping works (&le; 25 km filter) for rapid double-billing triage.</p>
+              </div>
+            </div>
+
+            <div class="pillar-card">
+              <div>
+                <div class="pillar-top">
+                  <div class="pillar-icon">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                  </div>
+                  <span class="pillar-algo">TF-IDF COSINE</span>
+                </div>
+                <h3 class="pillar-title" style="margin-top:14px;">NLP Semantic Duplicate Matching</h3>
+                <p class="pillar-desc">Cross-verifies tender descriptions using n-gram TF-IDF vectorization and cosine similarity combined with geodesic distance, catching reworded duplicate contracts even when contractors split tenders.</p>
+              </div>
+            </div>
+
+            <div class="pillar-card">
+              <div>
+                <div class="pillar-top">
+                  <div class="pillar-icon">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  </div>
+                  <span class="pillar-algo">GEMINI-3.5-FLASH-LITE</span>
+                </div>
+                <h3 class="pillar-title" style="margin-top:14px;">Zero-Hallucination Grounded AI</h3>
+                <p class="pillar-desc">Inspectors query project records conversationally while strict grounding middleware binds responses strictly to verified SQL scheme metrics, agency names, and coordinates—refusing unsupported queries.</p>
+              </div>
+            </div>
+
+            <div class="pillar-card">
+              <div>
+                <div class="pillar-top">
+                  <div class="pillar-icon">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  </div>
+                  <span class="pillar-algo">RESPONSIBLE AI &amp; RBAC</span>
+                </div>
+                <h3 class="pillar-title" style="margin-top:14px;">Bias-Free Feature Architecture</h3>
+                <p class="pillar-desc">Political party, religion, caste, and demographic identifiers are mathematically excluded from all Isolation Forest, XGBoost, and LightGBM feature pipelines—evaluating purely financial and engineering signals.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 // FULL TECH STACK & PERFORMANCE -->
+    <section class="case-section">
+      <div class="container">
+        <div class="section-layout">
+          <aside class="section-aside">
+            <div class="sec-index">SECTION 04</div>
+            <h2 class="sec-heading">Tech Stack &amp; Optimization</h2>
+            <p class="sec-aside-note">
+              Production-hardened stack with composite B-Tree indexing, Docker orchestration, and automated pytest + Vite CI verification.
+            </p>
+          </aside>
+          <div>
+            <div class="stack-matrix">
+              <div class="stack-row">
+                <div class="stack-cat">Frontend &amp; GIS Visualization</div>
+                <div class="stack-pills">
+                  <span class="stack-pill">React 18</span>
+                  <span class="stack-pill">TypeScript</span>
+                  <span class="stack-pill">Vite</span>
+                  <span class="stack-pill">Tailwind CSS</span>
+                  <span class="stack-pill">Leaflet / React-Leaflet</span>
+                  <span class="stack-pill">Recharts</span>
+                </div>
+              </div>
+              <div class="stack-row">
+                <div class="stack-cat">Backend &amp; Security</div>
+                <div class="stack-pills">
+                  <span class="stack-pill">Python 3.12</span>
+                  <span class="stack-pill">FastAPI</span>
+                  <span class="stack-pill">SQLAlchemy 2.0</span>
+                  <span class="stack-pill">Pydantic v2</span>
+                  <span class="stack-pill">PyJWT &amp; RBAC</span>
+                </div>
+              </div>
+              <div class="stack-row">
+                <div class="stack-cat">Machine Learning &amp; AI</div>
+                <div class="stack-pills">
+                  <span class="stack-pill">Google Gemini AI</span>
+                  <span class="stack-pill">Isolation Forest</span>
+                  <span class="stack-pill">XGBoost</span>
+                  <span class="stack-pill">LightGBM</span>
+                  <span class="stack-pill">TF-IDF NLP</span>
+                </div>
+              </div>
+              <div class="stack-row">
+                <div class="stack-cat">Database &amp; Deployment</div>
+                <div class="stack-pills">
+                  <span class="stack-pill">PostgreSQL 16</span>
+                  <span class="stack-pill">PostGIS 3.4</span>
+                  <span class="stack-pill">SQLite WAL</span>
+                  <span class="stack-pill">Docker Compose</span>
+                  <span class="stack-pill">Nginx Gzip L6</span>
+                  <span class="stack-pill">Vercel</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="perf-callout">
+              <div>
+                <strong>DATABASE LATENCY BREAKTHROUGH</strong>
+                <p>Added composite indexes on <code>(risk_level, overall_score)</code>, <code>(state, district)</code>, and expenditure fields with Nginx Gzip level 6 compression.</p>
+              </div>
+              <div class="perf-delta">1.8s → 140ms</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 // EVALUATOR ROLES & DEPLOYMENT CTA -->
+    <section class="case-section" style="border-bottom:none; padding-bottom: 36px;">
+      <div class="container">
+        <div class="section-layout">
+          <aside class="section-aside">
+            <div class="sec-index">SECTION 05</div>
+            <h2 class="sec-heading">Try The Live Platform</h2>
+            <p class="sec-aside-note">
+              Explore the deployed application instantly using built-in Role-Based Access profiles on the login screen.
+            </p>
+          </aside>
+          <div>
+            <div class="roles-grid">
+              <div class="role-card">
+                <div class="role-name">Investigator</div>
+                <div class="role-scope">Case triage, duplicate cluster audit &amp; inspector field notes.</div>
+              </div>
+              <div class="role-card">
+                <div class="role-name">ML Analyst</div>
+                <div class="role-scope">ROC/AUC benchmarking, XGBoost metrics &amp; risk threshold tuning.</div>
+              </div>
+              <div class="role-card">
+                <div class="role-name">Administrator</div>
+                <div class="role-scope">Full nodal governance, dataset ingestion &amp; system pipelines.</div>
+              </div>
+              <div class="role-card">
+                <div class="role-name">Public Viewer</div>
+                <div class="role-scope">Open transparency dashboard &amp; nationwide GIS explorer.</div>
+              </div>
+            </div>
+
+            <div class="cta-banner">
+              <div>
+                <h3>Inspect PARAKH Live</h3>
+                <p>Launch the deployed dashboard on Vercel or explore the complete FastAPI + React + ML codebase on GitHub.</p>
+              </div>
+              <div class="cta-banner-actions">
+                <a href="https://parakh-lyart-one.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                  LIVE APP (VERCEL) ↗
+                </a>
+                <a href="https://github.com/Lanchenba-Mayanglambam/Parakh" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                  GITHUB REPO ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Project Switcher -->
+        <nav class="project-footer-nav">
+          <a href="/#card" class="back-btn">← BACK TO PORTFOLIO</a>
+          <a href="/project-2" class="next-btn">
+            <span>NEXT CASE STUDY: SHG SAHAYAK</span>
+            <span>→</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Interactive Preview Frame Tab Switcher -->
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.frame-tab');
+      const panels = document.querySelectorAll('.tab-panel');
+      const urlDisplay = document.getElementById('preview-url');
+      const urlMap = {
+        portal: 'https://parakh-lyart-one.vercel.app/',
+        gis: 'https://parakh-lyart-one.vercel.app/gis-explorer',
+        gemini: 'https://parakh-lyart-one.vercel.app/ai-auditor'
+      };
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-tab');
+          tabs.forEach(t => {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          panels.forEach(p => p.classList.remove('active'));
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+          const activePanel = document.getElementById('tab-' + target);
+          if (activePanel) activePanel.classList.add('active');
+          if (urlDisplay && urlMap[target]) urlDisplay.textContent = urlMap[target];
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>

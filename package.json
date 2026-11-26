@@ -1,0 +1,20 @@
+{
+  "name": "lanchenba-mayanglambam",
+  "version": "1.0.0",
+  "description": "Portfolio - Lanchenba Mayanglambam",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "framer",
+    "unifiers-of-japan",
+    "hideyoshi"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ws": "^8.23.0"
+  }
+}
