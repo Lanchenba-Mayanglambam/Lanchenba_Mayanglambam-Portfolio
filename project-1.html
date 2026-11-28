@@ -1825,5 +1825,38 @@
     })();
   </script>
 
+  <!-- Smooth Page Transitions & Scroll -->
+  <style id="lb-smooth-ux">
+    @view-transition { navigation: auto; }
+    html { scroll-behavior: smooth; }
+    @keyframes lbFadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    main, .hero-grid { animation: lbFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .preview-panel.active { animation: lbFadeIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    #lb-page-curtain {
+      position: fixed; inset: 0; z-index: 99999; background: #FFFDEE;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity;
+    }
+    #lb-page-curtain.active { opacity: 1; pointer-events: all; }
+  </style>
+  <div id="lb-page-curtain" aria-hidden="true"></div>
+  <script>
+    (function() {
+      var curtain = document.getElementById('lb-page-curtain');
+      window.addEventListener('pageshow', function() { if (curtain) curtain.classList.remove('active'); });
+      document.addEventListener('click', function(e) {
+        var a = e.target.closest && e.target.closest('a');
+        if (!a || a.target || e.metaKey || e.ctrlKey) return;
+        var href = a.getAttribute('href') || '';
+        if (href.startsWith('/') && !href.startsWith('//')) {
+          e.preventDefault();
+          curtain.classList.add('active');
+          setTimeout(function() { window.location.href = href; }, 190);
+        }
+      });
+    })();
+  </script>
+
 </body>
 </html>

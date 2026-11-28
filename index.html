@@ -14892,22 +14892,62 @@
     }, true);
   </script>
 
+  <!-- Smooth Page Transitions & GPU Image/Hover Polish -->
+  <style id="lb-smooth-ux">
+    @view-transition { navigation: auto; }
+    .lb-p4-card, .lb-p4-shot, .lb-p4-shot img,
+    .framer-1153uxp img, .framer-14c5f7y img,
+    .framer-2qarxj, .framer-198c3mp {
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .lb-p4-shot img, .framer-1153uxp img, .framer-14c5f7y img {
+      will-change: transform;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease !important;
+    }
+    #lb-page-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: #FFFDEE;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity;
+    }
+    #lb-page-curtain.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+  </style>
+
   <!-- Global Direct Navigation to Project Case Studies -->
+  <div id="lb-page-curtain" aria-hidden="true"></div>
   <script id="project-direct-nav">
     (function() {
+      var curtain = document.getElementById('lb-page-curtain');
+      window.addEventListener('pageshow', function() {
+        if (curtain) curtain.classList.remove('active');
+      });
+      function smoothGo(url) {
+        if (!curtain) { window.location.href = url; return; }
+        curtain.classList.add('active');
+        setTimeout(function() { window.location.href = url; }, 190);
+      }
       window.addEventListener('click', function(e) {
         var a = e.target.closest && e.target.closest('a');
         if (a) {
           var href = a.getAttribute('href') || a.href;
-          if (href) {
-            if (href === '/project-1' || href.endsWith('/project-1') || href === './project-1') {
+          if (href && !a.target && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+            if (href === '/project-1' || href.endsWith('/project-1') || href === './project-1' || href === '/project-1.html') {
               e.preventDefault();
               e.stopPropagation();
-              window.location.href = '/project-1';
-            } else if (href === '/project-2' || href.endsWith('/project-2') || href === './project-2') {
+              smoothGo('/project-1');
+            } else if (href === '/project-2' || href.endsWith('/project-2') || href === './project-2' || href === '/project-2.html') {
               e.preventDefault();
               e.stopPropagation();
-              window.location.href = '/project-2';
+              smoothGo('/project-2');
             }
           }
         }
