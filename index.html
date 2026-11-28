@@ -23,6 +23,9 @@
   <link rel="icon" href="/images/lb_favicon.svg?v=3" type="image/svg+xml">
   <link rel="icon" href="/images/lb_favicon_64.png?v=3" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="/images/lb_favicon_192.png?v=3" sizes="192x192">
+  <link rel="preload" href="/fonts/PPNikkeiPacific-Ultrabold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/Anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/images/facial_cutout_scaled.png" as="image" fetchpriority="high">
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Lanchenba_Mayanglambam">
@@ -82,27 +85,27 @@
 
     @font-face {
       font-family: "PP Nikkei Pacific Ultrabold";
-      src: url("https://framerusercontent.com/assets/sZmyDwO0CfmeLuoUs9PBkxxVM7I.woff2");
-      font-display: swap;
+      src: url("/fonts/PPNikkeiPacific-Ultrabold.woff2") format("woff2");
+      font-display: block;
       font-style: normal;
       font-weight: 800
     }
 
     @font-face {
       font-family: "PP Nikkei Pacific Ultrabold";
-      src: url("https://framerusercontent.com/assets/sZmyDwO0CfmeLuoUs9PBkxxVM7I.woff2");
-      font-display: swap
+      src: url("/fonts/PPNikkeiPacific-Ultrabold.woff2") format("woff2");
+      font-display: block
     }
 
     @font-face {
       font-family: "F37 Blanka Trial Bold";
-      src: url("https://framerusercontent.com/assets/VDaeUlE3ac0GA0IAmPUSEJ8ag.woff2");
+      src: url("/fonts/F37BlankaTrial-Bold.woff2") format("woff2");
       font-display: swap
     }
 
     @font-face {
       font-family: "F37 Blanka Trial Medium";
-      src: url("https://framerusercontent.com/assets/ITFvRsGxOMVMMLVGq3vEwxsW5o.woff2");
+      src: url("/fonts/F37BlankaTrial-Medium.woff2") format("woff2");
       font-display: swap
     }
 
@@ -10729,6 +10732,74 @@
 </head>
 
 <body>
+  <!-- Smooth Entrance Reveal Veil (Prevents FOUC, font jump & progressive image tear) -->
+  <style id="lb-intro-veil-style">
+    #lb-intro-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      background: #E40038;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    #lb-intro-veil.lb-veil-done {
+      opacity: 0;
+      transform: scale(1.02);
+      pointer-events: none;
+    }
+    .lb-veil-mark {
+      width: 52px;
+      height: 52px;
+      animation: lbVeilPulse 1.1s ease-in-out infinite;
+    }
+    @keyframes lbVeilPulse {
+      0%, 100% { opacity: 0.75; transform: scale(0.97); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+  </style>
+  <div id="lb-intro-veil" aria-hidden="true">
+    <img class="lb-veil-mark" src="/images/lb_favicon.svg?v=3" alt="" width="52" height="52" decoding="sync">
+  </div>
+  <script>
+    (function() {
+      var veil = document.getElementById('lb-intro-veil');
+      if (!veil) return;
+      var dismissed = false;
+      function reveal() {
+        if (dismissed) return;
+        dismissed = true;
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            veil.classList.add('lb-veil-done');
+            setTimeout(function() {
+              if (veil && veil.parentNode) veil.parentNode.removeChild(veil);
+            }, 520);
+          });
+        });
+      }
+      var heroImgReady = new Promise(function(res) {
+        var img = new Image();
+        img.onload = function() {
+          if (img.decode) img.decode().then(res).catch(res);
+          else res();
+        };
+        img.onerror = res;
+        img.src = '/images/facial_cutout_scaled.png';
+      });
+      var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+      var winLoaded = new Promise(function(res) {
+        if (document.readyState === 'complete') res();
+        else window.addEventListener('load', res, { once: true });
+      });
+      Promise.all([heroImgReady, fontsReady, winLoaded]).then(reveal);
+      setTimeout(reveal, 1300);
+    })();
+  </script>
   <script async src="https://events.framer.com/script?v=2"
     data-fid="f3c528606cbe5b30ebe14a0addff417d5843ed7f3ac67bd4f92f171b4a39d28c" data-no-nt></script>
   <!-- Start of bodyStart -->
