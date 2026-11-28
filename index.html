@@ -10798,6 +10798,27 @@
       });
       Promise.all([heroImgReady, fontsReady, winLoaded]).then(reveal);
       setTimeout(reveal, 1300);
+      // Warm below-the-fold project & milestone images in background for instant mobile/desktop scroll & expand
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          [
+            '/images/parakh_preview_login.png',
+            '/images/shg_preview_dash.png',
+            '/images/ms_01_icpc_badge.png',
+            '/images/ms_01_icpc_algo.png',
+            '/images/ms_02_parakh.png',
+            '/images/ms_02_shg.png',
+            '/images/ms_03_fullstack.png',
+            '/images/ms_03_dsa.png',
+            '/images/ms_04_btech.png',
+            '/images/ms_04_firstcode.png'
+          ].forEach(function(src) {
+            var im = new Image();
+            im.decoding = 'async';
+            im.src = src;
+          });
+        }, 450);
+      }, { once: true });
     })();
   </script>
   <script async src="https://events.framer.com/script?v=2"
@@ -12746,16 +12767,6 @@
                       </div>
                     </div>
                   </div>
-                  <div class="framer-1htbq3p" data-border="true" data-framer-name="Border"
-                    style="--border-bottom-width:0.4px;--border-color:var(--token-fe2d1eb9-616f-405c-8f9a-7b4c83400f07, rgb(228, 0, 56));--border-left-width:0px;--border-right-width:0px;--border-style:solid;--border-top-width:0px">
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="ssr-variant hidden-evvulf hidden-bc4lxp">
-              <div class="framer-163zza6-container" style="will-change:transform;opacity:1;transform:translateY(120px)">
-                <div class="framer-dzz1Z framer-4ghQM framer-Y20my framer-sLfFm framer-qzh9kn framer-v-1txgk1q"
-                  data-border="true" data-framer-name="Default" data-highlight="true" tabindex="0"
                   style="--border-bottom-width:0.6px;--border-color:var(--token-fe2d1eb9-616f-405c-8f9a-7b4c83400f07, rgb(228, 0, 56));--border-left-width:0px;--border-right-width:0px;--border-style:solid;--border-top-width:0px;background-color:var(--token-26cbb523-3de5-4d81-8776-c57edd896b38, rgb(255, 253, 222));width:100%">
                   <div class="framer-2qarxj" data-framer-name="List Item" data-highlight="true" tabindex="0"
                     style="--3etkf5:24px;background-color:var(--token-26cbb523-3de5-4d81-8776-c57edd896b38, rgb(255, 253, 222))">
@@ -14966,12 +14977,22 @@
   <!-- Smooth Page Transitions & GPU Image/Hover Polish -->
   <style id="lb-smooth-ux">
     @view-transition { navigation: auto; }
+    html, body {
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
     .lb-p4-card, .lb-p4-shot, .lb-p4-shot img,
     .framer-1153uxp img, .framer-14c5f7y img,
-    .framer-2qarxj, .framer-198c3mp {
+    .framer-2qarxj, .framer-198c3mp, .lb-cta-btn {
       transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
+    }
+    @media (hover: none) and (pointer: coarse) {
+      .lb-p4-card:active, .framer-2qarxj:active, .lb-cta-btn:active {
+        transform: scale(0.985) !important;
+        transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1) !important;
+      }
     }
     .lb-p4-shot img, .framer-1153uxp img, .framer-14c5f7y img {
       will-change: transform;
